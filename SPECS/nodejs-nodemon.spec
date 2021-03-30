@@ -5,7 +5,7 @@
 %global enable_tests 0
 
 Name:          nodejs-%{npm_name}
-Version:       1.18.3
+Version:       2.0.3
 Release:       1%{?dist}
 Summary:       Simple monitor script for use during development of a node.js app
 License:       MIT
@@ -62,10 +62,9 @@ mkdir -p %{buildroot}%{_bindir}
 ln -sf %{nodejs_sitelib}/%{npm_name}/bin/nodemon.js %{buildroot}%{_bindir}/nodemon
 
 
-#%nodejs_symlink_deps
+#%%nodejs_symlink_deps
 
 %if 0%{?enable_tests}
-
 %check
 %nodejs_symlink_deps --check
 npm run test
@@ -77,6 +76,10 @@ npm run test
 %{_bindir}/nodemon
 
 %changelog
+* Wed May 06 2020 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.3-1
+- Resolves: RHBZ#1921841, RHBZ#1921843, RHBZ#1921842
+- Rebase to 2.0.3
+
 * Mon Aug 13 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.18.3-1
 - Resolves: #1615413
 - Updated

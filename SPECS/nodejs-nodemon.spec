@@ -77,7 +77,7 @@ npm run test
 
 %changelog
 * Wed May 06 2020 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.3-1
-- Resolves: RHBZ#1921841, RHBZ#1921843, RHBZ#1921842
+- Resolves: RHBZ#1920692, RHBZ#1804236, RHBZ#1803247
 - Rebase to 2.0.3
 
 * Mon Aug 13 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 1.18.3-1

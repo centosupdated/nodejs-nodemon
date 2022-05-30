@@ -74,7 +74,7 @@ npm run test
 
 %changelog
 * Tue Nov 30 2021 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.15-1
-- Resolves: RHBZ#2027632, RHBZ#2028131
+- Resolves: RHBZ#1991322, RHBZ#1948030
 - Resolves CVE-2020-28469
 - Rebase to newest version
 - Change source to npmjs.com

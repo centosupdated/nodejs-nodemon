@@ -5,7 +5,7 @@
 %global enable_tests 0
 
 Name:          nodejs-%{npm_name}
-Version:       2.0.19
+Version:       2.0.20
 Release:       1%{?dist}
 Summary:       Simple monitor script for use during development of a node.js app
 License:       MIT
@@ -73,6 +73,10 @@ npm run test
 %{_bindir}/nodemon
 
 %changelog
+* Wed Nov 09 2022 Jan Staněk <jstanek@redhat.com> - 2.0.20-1
+- Rebase to 2.0.20
+  Resolves: CVE-2022-3517
+
 * Tue Jul 19 2022 Jan Staněk <jstanek@redhat.com> - 2.0.19-1
 - Rebase to 2.0.19
   Resolves: CVE-2022-33987

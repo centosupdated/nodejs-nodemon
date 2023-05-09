@@ -1,16 +1,18 @@
 %{?nodejs_find_provides_and_requires}
 %global npm_name nodemon
 
-# Disable until dependencies are bundled
+# Disable until dependencies are met
 %global enable_tests 0
 
 Name:          nodejs-%{npm_name}
 Version:       2.0.20
-Release:       2%{?dist}
+Release:       3%{?dist}
 Summary:       Simple monitor script for use during development of a node.js app
 License:       MIT
-URL:           https://github.com/remy/nodemon
+URL:           https://www.npmjs.com/package/nodemon
 Source0:       %{npm_name}-v%{version}-bundled.tar.gz
+
+Patch1:        0001-deps-glob-parent-Resolve-ReDoS-vulnerability-from-CV.patch
 
 BuildRequires: nodejs-devel
 BuildRequires: nodejs-packaging
@@ -35,7 +37,7 @@ replacement wrapper for node, think of it as replacing the word "node"
 on the command line when you run your script.
 
 %prep
-%autosetup -n %{npm_name}-%{version}
+%autosetup -p1 -n package
 
 %build
 
@@ -44,13 +46,10 @@ on the command line when you run your script.
 
 %install
 mkdir -p %{buildroot}%{nodejs_sitelib}/%{npm_name}
-cp -pr doc bin lib package.json website node_modules %{buildroot}%{nodejs_sitelib}/%{npm_name}
+cp -pr doc bin lib package.json node_modules %{buildroot}%{nodejs_sitelib}/%{npm_name}
 
 mkdir -p %{buildroot}%{_bindir}
 ln -sf %{nodejs_sitelib}/%{npm_name}/bin/nodemon.js %{buildroot}%{_bindir}/nodemon
-
-
-#%%nodejs_symlink_deps
 
 %if 0%{?enable_tests}
 %check
@@ -59,11 +58,15 @@ npm run test
 %endif
 
 %files
-%doc CODE_OF_CONDUCT.md doc faq.md README.md
+%doc doc README.md
 %{nodejs_sitelib}/%{npm_name}
 %{_bindir}/nodemon
 
 %changelog
+* Mon Mar 27 2023 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.20-3
+- Patch bundled glob-parent
+- Resolves: CVE-2021-35065
+
 * Thu Dec 08 2022 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.20-2
 - Record CVE fixed in the current or previous upstream versions
 - Resolves: CVE-2021-44906

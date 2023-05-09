@@ -6,11 +6,13 @@
 
 Name:          nodejs-%{npm_name}
 Version:       2.0.20
-Release:       1%{?dist}
+Release:       2%{?dist}
 Summary:       Simple monitor script for use during development of a node.js app
 License:       MIT
 URL:           https://www.npmjs.com/package/nodemon
 Source0:       %{npm_name}-v%{version}-bundled.tar.gz
+
+Patch1:        0001-deps-glob-parent-Resolve-ReDoS-vulnerability-from-CV.patch
 
 BuildRequires: nodejs-devel
 BuildRequires: nodejs-packaging
@@ -47,7 +49,7 @@ replacement wrapper for node, think of it as replacing the word "node"
 on the command line when you run your script.
 
 %prep
-%setup -q -n package
+%autosetup -p1 -n package
 
 %build
 
@@ -73,6 +75,10 @@ npm run test
 %{_bindir}/nodemon
 
 %changelog
+* Mon Mar 20 2023 Zuzana Svetlikova <zsvetlik@redhat.com> - 2.0.20-2
+- Patch bundled glob-parent
+- Resolves: CVE-2021-35065
+
 * Wed Nov 09 2022 Jan Staněk <jstanek@redhat.com> - 2.0.20-1
 - Rebase to 2.0.20
   Resolves: CVE-2022-3517
